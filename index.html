@@ -1,0 +1,346 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>VCs Commerce</title>
+  
+    <!-- ====================== CSS (All Styles) ====================== -->
+    <style>
+      /* Reset & Base */
+      *{margin:0;padding:0;box-sizing:border-box;}
+      body{font-family:'Segoe UI',sans-serif;background:#111;color:#fff;}
+      a{color:#ffd600;text-decoration:underline;}
+      button{cursor:pointer;}
+  
+      /* Login Screen */
+      #loginScreen{background:#121212;display:flex;justify-content:center;align-items:center;height:100vh;}
+      .login-box{background:#1f1f1f;padding:50px 40px;border-radius:20px;width:380px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.5);}
+      .login-box h1{color:#ffd600;margin-bottom:30px;font-size:26px;}
+      .login-box input{width:100%;padding:15px;margin:10px 0;border:none;border-radius:10px;background:#121212;color:#fff;font-size:15px;}
+      .login-box input:focus{outline:2px solid #ffd600;}
+      .login-box button{width:100%;padding:15px;background:#ffd600;color:#121212;font-weight:700;border:none;border-radius:10px;font-size:16px;transition:.3s;}
+      .login-box button:hover{background:#e6c200;}
+      .error{color:#ff4d4d;margin:10px 0;font-size:14px;}
+  
+      /* Dashboard */
+      header{background:#222;padding:20px;text-align:center;font-size:24px;font-weight:bold;color:#ffd600;}
+      .tabs{display:flex;position:fixed;bottom:0;width:100%;background:#222;z-index:10;}
+      .tab-btn{flex:1;padding:15px;color:#fff;background:#222;border:none;font-weight:bold;transition:.2s;}
+      .tab-btn.active{background:#ffd600;color:#111;}
+      .tab-content{padding:20px;padding-bottom:80px;}
+      .tab{display:none;}
+      .tab.active{display:block;}
+      #plusBtn{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#ffd600;color:#111;font-size:30px;border:none;border-radius:50%;width:60px;height:60px;box-shadow:0 5px 15px rgba(0,0,0,0.5);z-index:9;}
+  
+      /* Modal */
+      .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);justify-content:center;align-items:center;z-index:20;}
+      .modal-content{background:#222;padding:30px;border-radius:12px;width:90%;max-width:400px;text-align:center;position:relative;}
+      .modal-content input,.modal-content select,.modal-content button{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:none;font-size:16px;}
+      .modal-content input,.modal-content select{background:#111;color:#fff;}
+      .modal-content input:focus,.modal-content select:focus{outline:2px solid #ffd600;}
+      .modal-content button{background:#ffd600;color:#111;font-weight:bold;transition:.2s;}
+      .modal-content button:hover{background:#e6c200;}
+      .close{position:absolute;top:10px;right:15px;font-size:25px;cursor:pointer;color:#fff;}
+      #uploadMsg{margin:10px 0;color:lime;}
+  
+      /* Content Card */
+      .content-card{background:#fff;color:#111;padding:15px 20px;border-radius:12px;margin-bottom:15px;box-shadow:0 4px 10px rgba(0,0,0,0.3);}
+      .content-card a{display:inline-block;margin-top:5px;}
+  
+      /* Account Tab */
+      #account .btn{width:100%;padding:12px;margin:10px 0;border-radius:8px;border:none;font-weight:bold;background:#ffd600;color:#111;transition:.2s;}
+      #account .btn:hover{background:#e6c200;}
+  
+      /* Manage Screen */
+      #manageScreen header{margin-bottom:20px;}
+      .top-actions{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+      #backBtn{padding:10px 20px;background:#ffd600;color:#111;border:none;border-radius:8px;font-weight:bold;}
+      #backBtn:hover{background:#e6c200;}
+      #manageType{padding:10px 15px;border-radius:8px;background:#222;color:#fff;}
+      .content-info p{margin:0 0 5px;font-weight:bold;}
+      .content-actions button{margin-left:10px;padding:5px 10px;border:none;border-radius:5px;font-weight:bold;}
+      .editBtn{background:#ffd600;color:#111;}
+      .editBtn:hover{background:#e6c200;}
+      .deleteBtn{background:#ff4d4d;color:#fff;}
+      .deleteBtn:hover{background:#e60000;}
+    </style>
+  </head>
+  <body>
+  
+    <!-- ====================== LOGIN SCREEN ====================== -->
+    <div id="loginScreen">
+      <div class="login-box">
+        <h1>Admin Login</h1>
+        <input type="email" id="loginEmail" placeholder="Email" />
+        <input type="password" id="loginPassword" placeholder="Password" />
+        <p id="loginError" class="error"></p>
+        <button id="loginBtn">Login</button>
+      </div>
+    </div>
+  
+    <!-- ====================== DASHBOARD ====================== -->
+    <div id="dashboard" style="display:none;">
+      <header><h1>VCs COMMERCE ADMIN</h1></header>
+  
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="notes">Notes</button>
+        <button class="tab-btn" data-tab="videos">Videos</button>
+        <button class="tab-btn" data-tab="notices">Notices</button>
+        <button class="tab-btn" data-tab="account">Account</button>
+      </div>
+  
+      <div class="tab-content">
+        <div id="notes" class="tab active"><div id="notes-list"></div></div>
+        <div id="videos" class="tab"><div id="videos-list"></div></div>
+        <div id="notices" class="tab"><div id="notices-list"></div></div>
+        <div id="account" class="tab">
+          <p>Email: Vishaladmin456@gmail.com</p>
+          <button id="manageContentBtn" class="btn">Manage Content</button>
+          <button id="logoutBtn" class="btn">Logout</button>
+        </div>
+      </div>
+  
+      <button id="plusBtn">+</button>
+  
+      <!-- Upload Modal -->
+      <div id="uploadModal" class="modal">
+        <div class="modal-content">
+          <span class="close">×</span>
+          <h2>Upload Content</h2>
+          <select id="uploadType">
+            <option value="notes">Notes</option>
+            <option value="videos">Videos</option>
+            <option value="notices">Notices</option>
+          </select>
+          <input type="text" id="contentTitle" placeholder="Title" />
+          <input type="text" id="contentURL" placeholder="Content URL (for videos)" />
+          <p id="uploadMsg"></p>
+          <button id="uploadBtn">Upload</button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- ====================== MANAGE SCREEN ====================== -->
+    <div id="manageScreen" style="display:none;padding:20px;">
+      <header><h1>Manage Content</h1></header>
+      <div class="top-actions">
+        <button id="backBtn">Back to Dashboard</button>
+        <select id="manageType">
+          <option value="notes">Notes</option>
+          <option value="videos">Videos</option>
+          <option value="notices">Notices</option>
+        </select>
+      </div>
+      <div id="contentList"></div>
+    </div>
+  
+    <!-- ====================== FIREBASE CDN ====================== -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+  
+    <!-- ====================== FIREBASE CONFIG ====================== -->
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyDhKqBC_UsguiMG2cFfVevf02dVevf02E",
+        authDomain: "vc-s-com.firebaseapp.com",
+        projectId: "vc-s-com",
+        storageBucket: "vc-s-com.firebasestorage.app",
+        messagingSenderId: "199205875225",
+        appId: "1:199205875225:web:82eb93d50cb1940d054488"
+      };
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+      const storage = firebase.storage();
+    </script>
+  
+    <!-- ====================== MAIN JS (All Logic) ====================== -->
+    <script>
+      // === GLOBALS ===
+      const MAIN_ADMIN = { email: "Vishaladmin456@gmail.com", password: "vccommerceadminkey" };
+      const loginScreen = document.getElementById("loginScreen");
+      const dashboard = document.getElementById("dashboard");
+      const manageScreen = document.getElementById("manageScreen");
+  
+      // === LOGIN ===
+      document.getElementById("loginBtn").onclick = () => {
+        const email = document.getElementById("loginEmail").value.trim();
+        const pass = document.getElementById("loginPassword").value.trim();
+        const err = document.getElementById("loginError");
+        err.textContent = "";
+        if (!email || !pass) return err.textContent = "Enter both fields";
+        if (email === MAIN_ADMIN.email && pass === MAIN_ADMIN.password) {
+          sessionStorage.setItem("MAIN_ADMIN_LOGGED_IN", "true");
+          loginScreen.style.display = "none";
+          dashboard.style.display = "block";
+          loadAllTabs();
+        } else {
+          err.textContent = "Invalid credentials!";
+        }
+      };
+  
+      // === CHECK LOGIN ON LOAD ===
+      if (sessionStorage.getItem("MAIN_ADMIN_LOGGED_IN") === "true") {
+        loginScreen.style.display = "none";
+        dashboard.style.display = "block";
+      }
+  
+      // === TABS ===
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.tab).classList.add("active");
+          if (!["account"].includes(btn.dataset.tab)) loadContent(btn.dataset.tab);
+        };
+      });
+  
+      // === LOAD CONTENT ===
+      async function loadContent(type) {
+        const list = document.getElementById(type + "-list");
+        list.innerHTML = "<p>Loading...</p>";
+        try {
+          const snap = await db.collection(type).orderBy("timestamp", "desc").get();
+          list.innerHTML = "";
+          snap.forEach(doc => {
+            const d = doc.data();
+            const div = document.createElement("div");
+            div.className = "content-card";
+            div.innerHTML = `<p><strong>${d.title}</strong></p>`;
+            if (d.url) div.innerHTML += `<a href="${d.url}" target="_blank">${type === "videos" ? "Watch Video" : "Open Link"}</a>`;
+            list.appendChild(div);
+          });
+        } catch (e) { list.innerHTML = "<p>Error loading data.</p>"; }
+      }
+  
+      function loadAllTabs() {
+        ["notes", "videos", "notices"].forEach(loadContent);
+      }
+  
+      // === PLUS BUTTON & MODAL ===
+      const plusBtn = document.getElementById("plusBtn");
+      const modal = document.getElementById("uploadModal");
+      const closeModal = document.querySelector(".close");
+      plusBtn.onclick = () => modal.style.display = "flex";
+      closeModal.onclick = () => modal.style.display = "none";
+      window.onclick = e => { if (e.target === modal) modal.style.display = "none"; };
+  
+      // === UPLOAD ===
+      document.getElementById("uploadBtn").onclick = async () => {
+        const type = document.getElementById("uploadType").value;
+        const title = document.getElementById("contentTitle").value.trim();
+        const url = document.getElementById("contentURL").value.trim();
+        const msg = document.getElementById("uploadMsg");
+        msg.textContent = "";
+        if (!title) return msg.textContent = "Enter title", msg.style.color = "red";
+        if (type === "videos" && !url) return msg.textContent = "Enter video URL", msg.style.color = "red";
+  
+        try {
+          await db.collection(type).add({
+            title, url: url || "", timestamp: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          msg.textContent = "Uploaded!"; msg.style.color = "lime";
+          setTimeout(() => {
+            modal.style.display = "none";
+            document.getElementById("contentTitle").value = "";
+            document.getElementById("contentURL").value = "";
+            loadContent(type);
+          }, 1000);
+        } catch (e) {
+          msg.textContent = "Error: " + e.message; msg.style.color = "red";
+        }
+      };
+  
+      // === LOGOUT ===
+      document.getElementById("logoutBtn").onclick = () => {
+        sessionStorage.removeItem("MAIN_ADMIN_LOGGED_IN");
+        dashboard.style.display = "none";
+        loginScreen.style.display = "flex";
+        document.getElementById("loginEmail").value = "";
+        document.getElementById("loginPassword").value = "";
+      };
+  
+      // === MANAGE SCREEN ===
+      document.getElementById("manageContentBtn").onclick = () => {
+        dashboard.style.display = "none";
+        manageScreen.style.display = "block";
+        loadManageContent("notes");
+      };
+  
+      document.getElementById("backBtn").onclick = () => {
+        manageScreen.style.display = "none";
+        dashboard.style.display = "block";
+      };
+  
+      document.getElementById("manageType").onchange = (e) => loadManageContent(e.target.value);
+  
+      async function loadManageContent(type) {
+        const list = document.getElementById("contentList");
+        list.innerHTML = "<p>Loading...</p>";
+        try {
+          const snap = await db.collection(type).orderBy("timestamp", "desc").get();
+          list.innerHTML = "";
+          snap.forEach(doc => {
+            const d = doc.data();
+            const div = document.createElement("div");
+            div.className = "content-card";
+            div.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div class="content-info"><p>${d.title}</p>${d.url ? `<a href="${d.url}" target="_blank">Open</a>` : ""}</div>
+                <div class="content-actions">
+                  <button class="editBtn">Edit</button>
+                  <button class="deleteBtn">Delete</button>
+                </div>
+              </div>`;
+            const editBtn = div.querySelector(".editBtn");
+            const delBtn = div.querySelector(".deleteBtn");
+  
+            delBtn.onclick = async () => {
+              if (confirm("Delete this item?")) {
+                try {
+                  if (d.fileURL) {
+                    const ref = storage.refFromURL(d.fileURL);
+                    await ref.delete();
+                  }
+                  await db.collection(type).doc(doc.id).delete();
+                  loadManageContent(type);
+                } catch (e) { alert("Error: " + e.message); }
+              }
+            };
+  
+            editBtn.onclick = async () => {
+              const newTitle = prompt("New title:", d.title);
+              if (!newTitle) return;
+              let newFileURL = d.fileURL;
+              if (confirm("Replace file?")) {
+                const input = document.createElement("input");
+                input.type = "file";
+                input.onchange = async () => {
+                  const file = input.files[0];
+                  if (file) {
+                    try {
+                      if (d.fileURL) await storage.refFromURL(d.fileURL).delete();
+                      const ref = storage.ref(`${type}/${Date.now()}_${file.name}`);
+                      await ref.put(file);
+                      newFileURL = await ref.getDownloadURL();
+                      await db.collection(type).doc(doc.id).update({ title: newTitle, fileURL: newFileURL });
+                      loadManageContent(type);
+                    } catch (e) { alert(e.message); }
+                  }
+                };
+                input.click();
+              } else {
+                await db.collection(type).doc(doc.id).update({ title: newTitle });
+                loadManageContent(type);
+              }
+            };
+  
+            list.appendChild(div);
+          });
+        } catch (e) { list.innerHTML = "<p>Error.</p>"; }
+      }
+    </script>
+  </body>
+  </html>
